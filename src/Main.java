@@ -1,99 +1,72 @@
 public class Main {
     public static void main(String[] args) {
-
-        int targetAmount = 2459000;
-        int monthlySave = 15000;
-        int totalSaved = 0;
-        int monthCount = 0;
-
-        while (totalSaved < targetAmount) {
-            monthCount++;
-            totalSaved += monthlySave;
-            System.out.println("Месяц " + monthCount + ", сумма накоплений равна " + totalSaved + " рублей");
-        }
-
-        System.out.println("=======");
-
-        int forward = 1;
-        while (forward <= 10) {
-            System.out.print(forward + " ");
-            forward++;
+        int clientOS = 1;
+        if (clientOS == 0) {
+            System.out.println("Установите версию приложения для iOS по ссылке");
+        } else {
+            System.out.println("Установите версию приложения для Android по ссылке");
         }
         System.out.println();
-
-        for (int backward = 10; backward >= 1; backward--) {
-            System.out.print(backward + " ");
+        int clientDeviceYear = 2016;
+        if (clientOS == 0 && clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию приложения для iOS по ссылке");
+        } else if (clientOS == 0) {
+            System.out.println("Установите версию приложения для iOS по ссылке");
+        } else if (clientOS == 1 && clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию приложения для Android по ссылке");
+        } else {
+            System.out.println("Установите версию приложения для Android по ссылке");
         }
         System.out.println();
-
-        int population = 12000000;
-        double birthRate = 17.0 / 1000;
-        double deathRate = 8.0 / 1000;
-        double netGrowth = birthRate - deathRate;
-
-        for (int year = 1; year <= 10; year++) {
-            population += (int) (population * netGrowth);
-            System.out.println("Год " + year + ", численность населения составляет " + population);
-        }
-
-        System.out.println("======");
-
-        double vasiliyMoney = 15000;
-        double vasiliyTarget = 12000000;
-        double interest = 0.07;
-        int vasiliyMonth = 0;
-
-        while (vasiliyMoney < vasiliyTarget) {
-            vasiliyMonth++;
-            vasiliyMoney += vasiliyMoney * interest;
-            System.out.println("Месяц " + vasiliyMonth + ", сумма накоплений: " + vasiliyMoney);
-        }
-
-        System.out.println("========");
-
-        double vasiliySixth = 15000;
-        int sixthMonth = 0;
-
-        while (vasiliySixth < vasiliyTarget) {
-            sixthMonth++;
-            vasiliySixth += vasiliySixth * interest;
-            if (sixthMonth % 6 == 0) {
-                System.out.println("Месяц " + sixthMonth + ", накопления: " + vasiliySixth);
+        int year = 2077;
+        if (year > 1584) {
+            if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+                System.out.println(year + " год является високосным");
+            } else {
+                System.out.println(year + " год не является високосным");
             }
         }
-
-        System.out.println("======");
-
-        double vasiliyHalfYear = 15000;
-        int halfYearCounter = 0;
-
-        for (int i = 1; i <= 9 * 12; i++) {
-            vasiliyHalfYear += vasiliyHalfYear * interest;
-            if (i % 6 == 0) {
-                halfYearCounter++;
-                System.out.println("Через " + halfYearCounter + " полгода: " + vasiliyHalfYear);
-            }
+        System.out.println();
+        int deliveryDistance = 95;
+        int days = 1;
+        if (deliveryDistance > 20 && deliveryDistance <= 60) {
+            days++;
+        } else if (deliveryDistance > 60 && deliveryDistance <= 100) {
+            days += 2;
+        } else if (deliveryDistance > 100) {
+            days = -1;
         }
-
-        System.out.println("======");
-
-        int firstFriday = 3;
-        int day = firstFriday;
-
-        while (day <= 31) {
-            System.out.println("Сегодня пятница, " + day + "-е число. Необходимо подготовить отчет");
-            day += 7;
+        if (days == -1) {
+            System.out.println("Доставка не осуществляется");
+        } else {
+            System.out.println("Потребуется дней: " + days);
         }
-
-        System.out.println("=====");
-
-        int startYear = 2024 - 200;
-        int endYear = 2024 + 100;
-        int cometPeriod = 79;
-
-        for (int year = startYear; year <= endYear; year++) {
-            if (year % cometPeriod == 0) {
-                System.out.println(year);
+        System.out.println();
+        int monthNumber = 4;
+        if (monthNumber > 12) {
+            System.out.println("Некорректный номер месяца");
+        } else {
+            switch (monthNumber) {
+                case 12:
+                case 1:
+                case 2:
+                    System.out.println("Зима");
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    System.out.println("Весна");
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    System.out.println("Лето");
+                    break;
+                case 9:
+                case 10:
+                case 11:
+                    System.out.println("Осень");
+                    break;
             }
         }
     }
