@@ -1,81 +1,100 @@
 public class Main {
     public static void main(String[] args) {
 
-        int age = 16;
-        if (age >= 18) {
-            System.out.println("Если возраст человека равен " + age + ", то он совершеннолетний");
-        } else {
-            System.out.println("Если возраст человека равен " + age + ", то он не достиг совершеннолетия, нужно немного подождать");
-        }
+        int targetAmount = 2459000;
+        int monthlySave = 15000;
+        int totalSaved = 0;
+        int monthCount = 0;
 
-        System.out.println("======");
-
-        int temperature = 3;
-        if (temperature < 5) {
-            System.out.println("На улице " + temperature + " градусов, нужно надеть шапку");
-        } else {
-            System.out.println("На улице " + temperature + " градусов, можно идти без шапки");
-        }
-
-        System.out.println("======");
-
-        int speed = 65;
-        if (speed > 60) {
-            System.out.println("Если скорость " + speed + ", то придется заплатить штраф");
-        } else {
-            System.out.println("Если скорость " + speed + ", то можно ездить спокойно");
+        while (totalSaved < targetAmount) {
+            monthCount++;
+            totalSaved += monthlySave;
+            System.out.println("Месяц " + monthCount + ", сумма накоплений равна " + totalSaved + " рублей");
         }
 
         System.out.println("=======");
 
-        int personAge = 22;
-        if (personAge >= 2 && personAge <= 6) {
-            System.out.println("Если возраст человека равен " + personAge + ", то ему нужно ходить в детский сад");
-        } else if (personAge >= 7 && personAge <= 17) {
-            System.out.println("Если возраст человека равен " + personAge + ", то ему нужно ходить в школу");
-        } else if (personAge >= 18 && personAge <= 24) {
-            System.out.println("Если возраст человека равен " + personAge + ", то ему нужно ходить в университет");
-        } else if (personAge > 24) {
-            System.out.println("Если возраст человека равен " + personAge + ", то ему пора ходить на работу");
+        int forward = 1;
+        while (forward <= 10) {
+            System.out.print(forward + " ");
+            forward++;
+        }
+        System.out.println();
+
+        for (int backward = 10; backward >= 1; backward--) {
+            System.out.print(backward + " ");
+        }
+        System.out.println();
+
+        int population = 12000000;
+        double birthRate = 17.0 / 1000;
+        double deathRate = 8.0 / 1000;
+        double netGrowth = birthRate - deathRate;
+
+        for (int year = 1; year <= 10; year++) {
+            population += (int) (population * netGrowth);
+            System.out.println("Год " + year + ", численность населения составляет " + population);
         }
 
         System.out.println("======");
 
-        int childAge = 10;
-        if (childAge < 5) {
-            System.out.println("Если возраст ребенка равен " + childAge + ", то ему нельзя кататься на аттракционе");
-        } else if (childAge >= 5 && childAge < 14) {
-            System.out.println("Если возраст ребенка равен " + childAge + ", то ему можно кататься на аттракционе в сопровождении взрослого");
-        } else {
-            System.out.println("Если возраст ребенка равен " + childAge + ", то ему можно кататься на аттракционе без сопровождения взрослого");
+        double vasiliyMoney = 15000;
+        double vasiliyTarget = 12000000;
+        double interest = 0.07;
+        int vasiliyMonth = 0;
+
+        while (vasiliyMoney < vasiliyTarget) {
+            vasiliyMonth++;
+            vasiliyMoney += vasiliyMoney * interest;
+            System.out.println("Месяц " + vasiliyMonth + ", сумма накоплений: " + vasiliyMoney);
         }
 
-        System.out.println("=======");
+        System.out.println("========");
 
-        int capacity = 102;
-        int seatedCapacity = 60;
-        int passengers = 75;
+        double vasiliySixth = 15000;
+        int sixthMonth = 0;
 
-        if (passengers < seatedCapacity) {
-            System.out.println("В вагоне есть сидячее место");
-        } else if (passengers >= seatedCapacity && passengers < capacity) {
-            System.out.println("В вагоне есть стоячее место");
-        } else {
-            System.out.println("Вагон полностью забит");
+        while (vasiliySixth < vasiliyTarget) {
+            sixthMonth++;
+            vasiliySixth += vasiliySixth * interest;
+            if (sixthMonth % 6 == 0) {
+                System.out.println("Месяц " + sixthMonth + ", накопления: " + vasiliySixth);
+            }
         }
 
-        System.out.println("====");
+        System.out.println("======");
 
-        int one = 15;
-        int two = 22;
-        int three = 10;
+        double vasiliyHalfYear = 15000;
+        int halfYearCounter = 0;
 
-        if (one >= two && one >= three) {
-            System.out.println("Наибольшее число: " + one);
-        } else if (two >= one && two >= three) {
-            System.out.println("Наибольшее число: " + two);
-        } else {
-            System.out.println("Наибольшее число: " + three);
+        for (int i = 1; i <= 9 * 12; i++) {
+            vasiliyHalfYear += vasiliyHalfYear * interest;
+            if (i % 6 == 0) {
+                halfYearCounter++;
+                System.out.println("Через " + halfYearCounter + " полгода: " + vasiliyHalfYear);
+            }
+        }
+
+        System.out.println("======");
+
+        int firstFriday = 3;
+        int day = firstFriday;
+
+        while (day <= 31) {
+            System.out.println("Сегодня пятница, " + day + "-е число. Необходимо подготовить отчет");
+            day += 7;
+        }
+
+        System.out.println("=====");
+
+        int startYear = 2024 - 200;
+        int endYear = 2024 + 100;
+        int cometPeriod = 79;
+
+        for (int year = startYear; year <= endYear; year++) {
+            if (year % cometPeriod == 0) {
+                System.out.println(year);
+            }
         }
     }
 }
