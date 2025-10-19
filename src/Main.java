@@ -1,82 +1,8 @@
-public class Main { public static void main(String[] args) {
-        int targetAmount = 2459000;
-        int monthlyContribution = 15000;
-        int totalSavings = 0;
-        int monthCount = 0;
+public class Main {
+    public static void main(String[] args) {
 
-        while (totalSavings < targetAmount) {
-            monthCount++;
-            totalSavings += monthlyContribution;
-            System.out.println("Месяц " + monthCount + ", сумма накоплений равна " + totalSavings + " рублей");
-        }
-
-        System.out.println();
-
-        int number = 1;
-        while (number <= 10) {
-            System.out.print(number + " ");
-            number++;
-        }
-        System.out.println();
-
-        for (int reverseNumber = 10; reverseNumber >= 1; reverseNumber--) {
-            System.out.print(reverseNumber + " ");
-        }
-        System.out.println();
-
-        int population = 12000000;
-        double birthRate = 17.0 / 1000;
-        double deathRate = 8.0 / 1000;
-        double netGrowthRate = birthRate - deathRate;
-
-
-        for (int year = 1; year <= 10; year++) {
-            population += (int) (population * netGrowthRate);
-            System.out.println("Год " + year + ", численность населения составляет " + population);
-        }
-
-        System.out.println();
-
-        double vasiliySavings = 15000;
-        double vasiliyTarget = 12000000;
-        double monthlyInterest = 0.07;
-        int vasiliyMonth = 0;
-
-        while (vasiliySavings < vasiliyTarget) {
-            vasiliyMonth++;
-            vasiliySavings += vasiliySavings * monthlyInterest;
-            System.out.println("Месяц " + vasiliyMonth + ", сумма накоплений: " + vasiliySavings);
-        }
-
-        System.out.println();
-
-        double vasiliySixthSavings = 15000;
-        int sixthMonthCounter = 0;
-
-        while (vasiliySixthSavings < vasiliyTarget) {
-            sixthMonthCounter++;
-            vasiliySixthSavings += vasiliySixthSavings * monthlyInterest;
-            if (sixthMonthCounter % 6 == 0) {
-                System.out.println("Месяц " + sixthMonthCounter + ", накопления: " + vasiliySixthSavings);
-            }
-        }
-
-        System.out.println( );
-
-        double vasiliyHalfYearSavings = 15000;
-        int halfYearCount = 0;
-
-        for (int month = 1; month <= 108; month++) {
-            vasiliyHalfYearSavings += vasiliyHalfYearSavings * monthlyInterest;
-            if (month % 6 == 0) {
-                halfYearCount++;
-                System.out.println("Через " + halfYearCount + " полгода: " + vasiliyHalfYearSavings);
-            }
-        }
-
-
-        System.out.println();
-
+        // Задание 1
+        System.out.println("=== Задание 1 ===");
         int firstFriday = 5;
         int currentDay = firstFriday;
 
@@ -84,19 +10,108 @@ public class Main { public static void main(String[] args) {
             System.out.println("Сегодня пятница, " + currentDay + "-е число. Необходимо подготовить отчет");
             currentDay += 7;
         }
-
         System.out.println();
 
 
-        int currentYear = 2024;
-        int startYear = currentYear - 200;
-        int endYear = currentYear + 100;
-        int cometPeriod = 79;
+        // Задание 2
+        System.out.println("=== Задание 2 ===");
+        System.out.println("Версия с do-while:");
+        int distance = 0;
+        int marathonDistance = 42195;
 
-        for (int year = startYear; year <= endYear; year++) {
-            if (year % cometPeriod == 0) {
-                System.out.println(year);
+        do {
+            System.out.println("Держитесь! Осталось " + (marathonDistance - distance) + " метров");
+            distance += 500;
+        } while (distance < marathonDistance);
+
+        System.out.println("\nВерсия с for:");
+        for (int d = 0; d < marathonDistance; d += 500) {
+            System.out.println("Держитесь! Осталось " + (marathonDistance - d) + " метров");
+        }
+        System.out.println();
+
+
+        // Задание 3
+        System.out.println("=== Задание 3 ===");
+        System.out.println("Версия с while:");
+        int budget = 1500;
+        int day = 1;
+        int remainingBudget = budget;
+
+        while (remainingBudget >= 100) {
+            if (day % 5 == 0) {
+                day++;
+                continue;
+            }
+            remainingBudget -= 100;
+            if (remainingBudget >= 0) {
+                day++;
             }
         }
+        System.out.println("Бюджета хватит на " + (day - 1) + " дней");
+
+        System.out.println("\nВерсия с for:");
+        int budget2 = 1500;
+        int day2 = 1;
+        int remainingBudget2 = budget2;
+
+        for (; remainingBudget2 >= 100; day2++) {
+            if (day2 % 5 == 0) {
+                continue;
+            }
+            remainingBudget2 -= 100;
+        }
+        System.out.println("Бюджета хватит на " + (day2 - 1) + " дней");
+        System.out.println();
+
+
+        // Задание 4
+        System.out.println("=== Задание 4 ===");
+        int month = 0;
+        int total = 0;
+        int goal = 12_000_000;
+        int monthlyAdd = 15_000;
+
+        while (true) {
+            month++;
+            total += monthlyAdd;
+            if (month % 6 == 0) {
+                total += (int) (total * 0.07);
+            }
+            System.out.println("Месяц " + month + ", сумма накоплений: " + total);
+            if (total >= goal) {
+                break;
+            }
+        }
+        System.out.println();
+
+
+        // Задание 5
+        System.out.println("=== Задание 5 ===");
+        int charge = 20;
+        int minute = 0;
+        int overheats = 0;
+        int maxOverheats = 3;
+
+        while (charge < 100 && overheats < maxOverheats) {
+            minute++;
+            if (minute % 10 == 0) {
+                overheats++;
+                System.out.println("Перегрев! Зарядка приостановлена.");
+                minute += 2;
+                continue;
+            }
+            if (overheats >= maxOverheats) {
+                break;
+            }
+            charge += 2;
+        }
+
+        if (overheats >= maxOverheats) {
+            System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
+        } else {
+            System.out.println("Устройство полностью заряжено.");
+        }
+        System.out.println("Время зарядки составило " + minute + " минут");
     }
 }
