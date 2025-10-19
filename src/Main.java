@@ -1,117 +1,81 @@
+import java.util.Arrays;
+
 public class Main {
     public static void main(String[] args) {
 
-        // Задание 1
-        System.out.println("=== Задание 1 ===");
-        int firstFriday = 5;
-        int currentDay = firstFriday;
+        // Задача 1
+        System.out.println("=== Задача 1 ===");
+        int[] numbers = new int[3];
+        numbers[0] = 1;
+        numbers[1] = 2;
+        numbers[2] = 3;
 
-        while (currentDay <= 31) {
-            System.out.println("Сегодня пятница, " + currentDay + "-е число. Необходимо подготовить отчет");
-            currentDay += 7;
-        }
-        System.out.println();
+        double[] decimals = {1.57, 7.654, 9.986};
 
+        String[] daysOfWeek = {"Понедельник", "Вторник", "Среда", "Четверг", "Пятница"};
 
-        // Задание 2
-        System.out.println("=== Задание 2 ===");
-        System.out.println("Версия с do-while:");
-        int distance = 0;
-        int marathonDistance = 42195;
-
-        do {
-            System.out.println("Держитесь! Осталось " + (marathonDistance - distance) + " метров");
-            distance += 500;
-        } while (distance < marathonDistance);
-
-        System.out.println("\nВерсия с for:");
-        for (int d = 0; d < marathonDistance; d += 500) {
-            System.out.println("Держитесь! Осталось " + (marathonDistance - d) + " метров");
-        }
-        System.out.println();
-
-
-        // Задание 3
-        System.out.println("=== Задание 3 ===");
-        System.out.println("Версия с while:");
-        int budget = 1500;
-        int day = 1;
-        int remainingBudget = budget;
-
-        while (remainingBudget >= 100) {
-            if (day % 5 == 0) {
-                day++;
-                continue;
-            }
-            remainingBudget -= 100;
-            if (remainingBudget >= 0) {
-                day++;
-            }
-        }
-        System.out.println("Бюджета хватит на " + (day - 1) + " дней");
-
-        System.out.println("\nВерсия с for:");
-        int budget2 = 1500;
-        int day2 = 1;
-        int remainingBudget2 = budget2;
-
-        for (; remainingBudget2 >= 100; day2++) {
-            if (day2 % 5 == 0) {
-                continue;
-            }
-            remainingBudget2 -= 100;
-        }
-        System.out.println("Бюджета хватит на " + (day2 - 1) + " дней");
-        System.out.println();
-
-
-        // Задание 4
-        System.out.println("=== Задание 4 ===");
-        int month = 0;
-        int total = 0;
-        int goal = 12_000_000;
-        int monthlyAdd = 15_000;
-
-        while (true) {
-            month++;
-            total += monthlyAdd;
-            if (month % 6 == 0) {
-                total += (int) (total * 0.07);
-            }
-            System.out.println("Месяц " + month + ", сумма накоплений: " + total);
-            if (total >= goal) {
-                break;
+        // Задача 2
+        System.out.println("=== Задача 2 ===");
+        for (int i = 0; i < numbers.length; i++) {
+            System.out.print(numbers[i]);
+            if (i < numbers.length - 1) {
+                System.out.print(", ");
             }
         }
         System.out.println();
 
-
-        // Задание 5
-        System.out.println("=== Задание 5 ===");
-        int charge = 20;
-        int minute = 0;
-        int overheats = 0;
-        int maxOverheats = 3;
-
-        while (charge < 100 && overheats < maxOverheats) {
-            minute++;
-            if (minute % 10 == 0) {
-                overheats++;
-                System.out.println("Перегрев! Зарядка приостановлена.");
-                minute += 2;
-                continue;
+        for (int i = 0; i < decimals.length; i++) {
+            System.out.print(decimals[i]);
+            if (i < decimals.length - 1) {
+                System.out.print(", ");
             }
-            if (overheats >= maxOverheats) {
-                break;
+        }
+        System.out.println();
+
+        for (int i = 0; i < daysOfWeek.length; i++) {
+            System.out.print(daysOfWeek[i]);
+            if (i < daysOfWeek.length - 1) {
+                System.out.print(", ");
             }
-            charge += 2;
+        }
+        System.out.println();
+        System.out.println();
+
+        // Задача 3
+        System.out.println("=== Задача 3 ===");
+        for (int i = numbers.length - 1; i >= 0; i--) {
+            System.out.print(numbers[i]);
+            if (i > 0) {
+                System.out.print(", ");
+            }
+        }
+        System.out.println();
+
+        for (int i = decimals.length - 1; i >= 0; i--) {
+            System.out.print(decimals[i]);
+            if (i > 0) {
+                System.out.print(", ");
+            }
+        }
+        System.out.println();
+
+        for (int i = daysOfWeek.length - 1; i >= 0; i--) {
+            System.out.print(daysOfWeek[i]);
+            if (i > 0) {
+                System.out.print(", ");
+            }
+        }
+        System.out.println();
+        System.out.println();
+
+        // Задача 4
+        System.out.println("=== Задача 4 ===");
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] % 2 != 0) {
+                numbers[i] += 1;
+            }
         }
 
-        if (overheats >= maxOverheats) {
-            System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
-        } else {
-            System.out.println("Устройство полностью заряжено.");
-        }
-        System.out.println("Время зарядки составило " + minute + " минут");
+        System.out.println(Arrays.toString(numbers));
     }
 }
