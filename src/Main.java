@@ -1,3 +1,4 @@
+import java.util.Objects;
 class Author {
     private String firstName;
     private String lastName;
@@ -13,6 +14,25 @@ class Author {
 
     public String getLastName() {
         return lastName;
+    }
+
+    @Override
+    public String toString() {
+        return firstName + " " + lastName;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Author author = (Author) obj;
+        return Objects.equals(firstName, author.firstName) &&
+                Objects.equals(lastName, author.lastName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(firstName, lastName);
     }
 }
 
@@ -42,22 +62,41 @@ class Book {
     public void setPublicationYear(int publicationYear) {
         this.publicationYear = publicationYear;
     }
+
+    @Override
+    public String toString() {
+        return "Книга: " + title + ", автор: " + author + ", год: " + publicationYear;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Book book = (Book) obj;
+        return publicationYear == book.publicationYear &&
+                Objects.equals(title, book.title) &&
+                Objects.equals(author, book.author);
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, author, publicationYear);
+    }
 }
 
 public class Main {
     public static void main(String[] args) {
         Author author1 = new Author("Александр", "Пушкин");
         Author author2 = new Author("Лев", "Толстой");
-
         Book book1 = new Book("Евгений Онегин", author1, 1833);
         Book book2 = new Book("Война и мир", author2, 1869);
-
-        System.out.println("Книга 1: " + book1.getTitle() + ", автор: " + book1.getAuthor().getFirstName() + " " + book1.getAuthor().getLastName() + ", год: " + book1.getPublicationYear());
-        System.out.println("Книга 2: " + book2.getTitle() + ", автор: " + book2.getAuthor().getFirstName() + " " + book2.getAuthor().getLastName() + ", год: " + book2.getPublicationYear());
-
-        book1.setPublicationYear(1831); // Изменяем год публикации
-
+        System.out.println(book1);
+        System.out.println(book2);
+        book1.setPublicationYear(1831);
         System.out.println("\nПосле изменения года публикации:");
-        System.out.println("Книга 1: " + book1.getTitle() + ", автор: " + book1.getAuthor().getFirstName() + " " + book1.getAuthor().getLastName() + ", год: " + book1.getPublicationYear());
+        System.out.println(book1);
+        Book book3 = new Book("Евгений Онегин", author1, 1831);
+        System.out.println("\nbook1 equals book3? " + book1.equals(book3));
+        System.out.println("book1.hashCode: " + book1.hashCode());
+        System.out.println("book3.hashCode: " + book3.hashCode());
     }
 }
